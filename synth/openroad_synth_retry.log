@@ -1,0 +1,7 @@
+make: Entering directory '/home/lenovosukhraj/OpenROAD-flow-scripts/flow'
+cp /home/lenovosukhraj/OpenROAD-flow-scripts/flow/designs/sky130hd/ALU_32bit/constraint.sdc results/sky130hd/ALU_32bit/base/1_2_yosys.sdc
+touch -r /home/lenovosukhraj/OpenROAD-flow-scripts/flow/designs/sky130hd/ALU_32bit/constraint.sdc results/sky130hd/ALU_32bit/base/1_2_yosys.sdc
+bash: line 1: /home/lenovosukhraj/OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad: No such file or directory
+make[1]: *** [Makefile:370: objects/sky130hd/ALU_32bit/base/copyright.txt] Error 127
+make: *** [Makefile:469: results/sky130hd/ALU_32bit/base/1_synth.odb] Error 2
+make: Leaving directory '/home/lenovosukhraj/OpenROAD-flow-scripts/flow'

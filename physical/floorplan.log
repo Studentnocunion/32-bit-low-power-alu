@@ -1,0 +1,221 @@
+make: Entering directory '/home/lenovosukhraj/OpenROAD-flow-scripts/flow'
+/home/lenovosukhraj/OpenROAD-flow-scripts/flow/scripts/flow.sh 2_1_floorplan floorplan
+Running floorplan.tcl, stage 2_1_floorplan
+read_liberty /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/ALU_32bit/base/1_synth.odb
+read_sdc ./results/sky130hd/ALU_32bit/base/1_synth.sdc
+source /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+source /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/global_connect.tcl
+global_connect
+Master sky130_ef_sc_hd__decap_12 is loaded but not used in the design
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+number instances in verilog is 1211
+initialize_floorplan -utilization 40 -aspect_ratio 1.0 -core_space 1.0 -site unithd
+[INFO IFP-0107] Defining die area using utilization: 40.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (1.000, 1.000) snapped to (1.380, 2.720).
+[INFO IFP-0001] Added 54 rows of 324 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 151.715 151.715 ) um
+[INFO IFP-0101] Core BBox: (  1.380  2.720 ) ( 150.420 149.600 ) um
+[INFO IFP-0102] Core area:                        21890.995 um^2
+[INFO IFP-0103] Total instances area:              8966.099 um^2
+[INFO IFP-0104] Effective utilization:                0.410
+[INFO IFP-0105] Number of instances:                   1211
+source /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/make_tracks.tcl
+source /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/fastroute.tcl
+set_dont_use "sky130_fd_sc_hd__probe_p_8 sky130_fd_sc_hd__probec_p_8 sky130_fd_sc_hd__lpflow_bleeder_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_1 sky130_fd_sc_hd__lpflow_clkbufkapwr_16 sky130_fd_sc_hd__lpflow_clkbufkapwr_2 sky130_fd_sc_hd__lpflow_clkbufkapwr_4 sky130_fd_sc_hd__lpflow_clkbufkapwr_8 sky130_fd_sc_hd__lpflow_clkinvkapwr_1 sky130_fd_sc_hd__lpflow_clkinvkapwr_16 sky130_fd_sc_hd__lpflow_clkinvkapwr_2 sky130_fd_sc_hd__lpflow_clkinvkapwr_4 sky130_fd_sc_hd__lpflow_clkinvkapwr_8 sky130_fd_sc_hd__lpflow_decapkapwr_12 sky130_fd_sc_hd__lpflow_decapkapwr_3 sky130_fd_sc_hd__lpflow_decapkapwr_4 sky130_fd_sc_hd__lpflow_decapkapwr_6 sky130_fd_sc_hd__lpflow_decapkapwr_8 sky130_fd_sc_hd__lpflow_inputiso0n_1 sky130_fd_sc_hd__lpflow_inputiso0p_1 sky130_fd_sc_hd__lpflow_inputiso1n_1 sky130_fd_sc_hd__lpflow_inputiso1p_1 sky130_fd_sc_hd__lpflow_inputisolatch_1 sky130_fd_sc_hd__lpflow_isobufsrc_1 sky130_fd_sc_hd__lpflow_isobufsrc_16 sky130_fd_sc_hd__lpflow_isobufsrc_2 sky130_fd_sc_hd__lpflow_isobufsrc_4 sky130_fd_sc_hd__lpflow_isobufsrc_8 sky130_fd_sc_hd__lpflow_isobufsrckapwr_16 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2 sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4"
+repair_tie_fanout -separation 0 sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__conb_1/LO
+repair_tie_fanout -separation 0 sky130_fd_sc_hd__tt_025C_1v80/sky130_fd_sc_hd__conb_1/HI
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -match_cell_footprint -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove 
+[INFO RSZ-0094] Found 36 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 36 out of 36 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% | -150.600 |    -9935.0 |    -1891.0 |     36 | zero
+      10* |       0 |       9 |        0 |      0 |     0 |    +0.4% |  -91.653 |    -5977.5 |    -1565.6 |     36 | zero
+      20* |       0 |      16 |        0 |      0 |     3 |    +0.8% |  -78.452 |    -5163.1 |    -1413.2 |     36 | zero
+      30* |       0 |      23 |        0 |      0 |     6 |    +1.1% |  -78.171 |    -5160.8 |    -1406.1 |     36 | zero
+      40* |       0 |      32 |        0 |      0 |     7 |    +1.5% |  -78.013 |    -5160.4 |    -1403.7 |     36 | zero
+      50* |       0 |      40 |        0 |      0 |     9 |    +1.8% |  -77.950 |    -5158.7 |    -1402.2 |     36 | zero
+      60* |       0 |      45 |        0 |      0 |    14 |    +2.1% |  -77.859 |    -5159.1 |    -1398.7 |     36 | zero
+      60* |       0 |      43 |        0 |      0 |     9 |    +2.0% |  -77.854 |    -5158.6 |    -1399.1 |     36 | zero
+      70* |       0 |      48 |        0 |      0 |    13 |    +2.3% |  -77.875 |    -5159.9 |    -1357.4 |     36 | zero
+      73* |       0 |      50 |        0 |      0 |    14 |    +2.4% |  -77.846 |    -5159.9 |    -1356.8 |     36 | zero
+      80* |       0 |      52 |        0 |      0 |    18 |    +2.6% |  -77.851 |    -5143.6 |    -1315.4 |     36 | zero
+      90* |       0 |      53 |        0 |      0 |    27 |    +2.6% |  -77.851 |    -5143.6 |    -1315.5 |     36 | zero
+      94* |       0 |      50 |        0 |      0 |    14 |    +2.4% |  -77.846 |    -5159.9 |    -1356.8 |     36 | zero
+     100* |       0 |      53 |        0 |      0 |    16 |    +2.7% |  -77.860 |    -5159.9 |    -1335.3 |     36 | zero
+     110* |       0 |      58 |        0 |      0 |    21 |    +3.0% |  -77.888 |    -5160.0 |    -1335.9 |     36 | zero
+     112* |       0 |      50 |        0 |      0 |    14 |    +2.4% |  -77.846 |    -5159.9 |    -1356.8 |     36 | zero
+     117* |       0 |      51 |        0 |      0 |    15 |    +2.6% |  -77.846 |    -5159.9 |    -1340.5 |     36 | zero
+     120* |       0 |      52 |        0 |      0 |    16 |    +2.7% |  -77.847 |    -5159.9 |    -1324.2 |     36 | zero
+     130* |       0 |      56 |        0 |      0 |    22 |    +3.0% |  -77.872 |    -5160.0 |    -1324.4 |     36 | zero
+     137* |       0 |      51 |        0 |      0 |    15 |    +2.6% |  -77.846 |    -5159.9 |    -1340.5 |     36 | zero
+     140* |       0 |      52 |        0 |      0 |    16 |    +2.7% |  -77.847 |    -5159.9 |    -1324.1 |     36 | zero
+     150* |       0 |      62 |        0 |      0 |    16 |    +3.6% |  -77.872 |    -5159.7 |    -1324.1 |     36 | zero
+     154* |       0 |      51 |        0 |      0 |    15 |    +2.6% |  -77.846 |    -5159.9 |    -1340.5 |     36 | zero
+     160* |       0 |      55 |        0 |      0 |    16 |    +2.7% |  -77.846 |    -5159.6 |    -1323.9 |     36 | zero
+     170* |       0 |      65 |        0 |      0 |    16 |    +3.0% |  -77.849 |    -5159.5 |    -1323.9 |     36 | zero
+     180* |       0 |      75 |        0 |      0 |    16 |    +3.4% |  -77.849 |    -5159.4 |    -1323.8 |     36 | zero
+     190* |       0 |      84 |        0 |      0 |    17 |    +3.7% |  -77.849 |    -5159.3 |    -1323.7 |     36 | zero
+     191* |       0 |      63 |        0 |      0 |    16 |    +2.9% |  -77.846 |    -5159.6 |    -1323.9 |     36 | zero
+     200* |       0 |      69 |        0 |      0 |    18 |    +3.3% |  -77.849 |    -5128.8 |    -1274.4 |     36 | zero
+     210* |       0 |      78 |        0 |      0 |    19 |    +3.7% |  -77.854 |    -5128.7 |    -1274.5 |     36 | zero
+     214* |       0 |      65 |        0 |      0 |    17 |    +3.1% |  -77.846 |    -5128.8 |    -1274.5 |     36 | zero
+     217* |       0 |      66 |        0 |      0 |    17 |    +3.3% |  -77.846 |    -5128.8 |    -1258.9 |     36 | zero
+     220* |       0 |      67 |        0 |      0 |    18 |    +3.4% |  -77.846 |    -5128.8 |    -1243.2 |     36 | zero
+     230* |       0 |      76 |        0 |      0 |    19 |    +4.3% |  -77.854 |    -5129.1 |    -1243.4 |     36 | zero
+     238* |       0 |      67 |        0 |      0 |    18 |    +3.4% |  -77.846 |    -5128.8 |    -1243.2 |     36 | zero
+     240* |       0 |      68 |        0 |      0 |    18 |    +3.5% |  -77.846 |    -5128.7 |    -1227.5 |     36 | zero
+     244* |       0 |      68 |        0 |      0 |    19 |    +3.5% |  -77.846 |    -5128.7 |    -1227.5 |     36 | zero
+     246* |       0 |      68 |        0 |      0 |    20 |    +3.5% |  -77.837 |    -5128.7 |    -1227.4 |     36 | zero
+     250* |       0 |      70 |        0 |      0 |    21 |    +3.7% |  -77.840 |    -5128.7 |    -1211.7 |     36 | zero
+     260* |       0 |      79 |        0 |      0 |    22 |    +4.1% |  -77.845 |    -5128.6 |    -1211.5 |     36 | zero
+     268* |       0 |      69 |        0 |      0 |    21 |    +3.6% |  -77.837 |    -5128.7 |    -1211.8 |     36 | zero
+     270* |       0 |      69 |        0 |      0 |    22 |    +3.6% |  -77.837 |    -5128.7 |    -1211.8 |     36 | zero
+     271* |       0 |      69 |        0 |      0 |    23 |    +3.6% |  -77.837 |    -5128.7 |    -1211.7 |     36 | zero
+     280* |       0 |      75 |        0 |      0 |    25 |    +4.1% |  -77.860 |    -5128.7 |    -1211.8 |     36 | zero
+     287* |       0 |      69 |        0 |      0 |    23 |    +3.6% |  -77.837 |    -5128.7 |    -1211.7 |     36 | zero
+     290* |       0 |      71 |        0 |      0 |    23 |    +3.8% |  -77.837 |    -5128.7 |    -1165.9 |     36 | zero
+     300* |       0 |      80 |        0 |      0 |    24 |    +4.0% |  -77.837 |    -5128.5 |    -1165.7 |     36 | zero
+     310* |       0 |      89 |        0 |      0 |    25 |    +4.5% |  -77.837 |    -5128.5 |    -1165.6 |     36 | zero
+     320* |       0 |      98 |        0 |      0 |    26 |    +4.8% |  -77.838 |    -5128.4 |    -1165.6 |     36 | zero
+     330* |       0 |     108 |        0 |      0 |    26 |    +5.2% |  -77.838 |    -5128.3 |    -1165.5 |     36 | zero
+     340* |       0 |     118 |        0 |      0 |    26 |    +5.7% |  -77.838 |    -5128.3 |    -1165.5 |     36 | zero
+     349* |       0 |      95 |        0 |      0 |    25 |    +4.7% |  -77.837 |    -5128.5 |    -1165.5 |     36 | zero
+     350* |       0 |      95 |        0 |      0 |    25 |    +4.7% |  -77.837 |    -5128.5 |    -1165.5 |     36 | zero
+     359* |       0 |      95 |        0 |      0 |    25 |    +4.7% |  -77.837 |    -5128.5 |    -1165.5 |     36 | zero
+     360* |       0 |      95 |        0 |      0 |    25 |    +4.7% |  -77.837 |    -5128.5 |    -1165.5 |     36 | zero
+     364* |       0 |      97 |        0 |      0 |    27 |    +4.9% |  -77.837 |    -5128.5 |    -1153.8 |     36 | zero
+     365* |       0 |      97 |        0 |      0 |    27 |    +4.9% |  -77.837 |    -5128.5 |    -1153.8 |     36 | zero
+     370* |       0 |     100 |        0 |      0 |    28 |    +5.0% |  -77.850 |    -5128.4 |    -1153.5 |     36 | zero
+     380* |       0 |     105 |        0 |      0 |    33 |    +5.2% |  -77.850 |    -5128.4 |    -1153.5 |     36 | zero
+     380* |       0 |      97 |        0 |      0 |    28 |    +4.9% |  -77.837 |    -5128.5 |    -1153.2 |     36 | zero
+     387* |       0 |     100 |        0 |      0 |    28 |    +5.0% |  -77.837 |    -5128.1 |    -1129.4 |     36 | zero
+     390* |       0 |     102 |        0 |      0 |    28 |    +5.1% |  -77.837 |    -5128.1 |    -1106.4 |     36 | zero
+     400* |       0 |     112 |        0 |      0 |    28 |    +6.0% |  -77.839 |    -5127.7 |    -1106.4 |     36 | zero
+     409* |       0 |     107 |        0 |      0 |    28 |    +5.4% |  -77.834 |    -5128.1 |    -1106.5 |     36 | zero
+     410* |       0 |     107 |        0 |      0 |    28 |    +5.4% |  -77.834 |    -5128.1 |    -1106.5 |     36 | zero
+     420* |       0 |     112 |        0 |      0 |    33 |    +5.8% |  -77.843 |    -5128.2 |    -1083.6 |     36 | zero
+     421* |       0 |     110 |        0 |      0 |    28 |    +5.6% |  -77.834 |    -5128.1 |    -1083.5 |     36 | zero
+     430* |       0 |     116 |        0 |      0 |    30 |    +5.9% |  -77.837 |    -5128.1 |    -1057.6 |     36 | zero
+     435* |       0 |     113 |        0 |      0 |    29 |    +5.8% |  -77.834 |    -5128.1 |    -1057.6 |     36 | zero
+     440* |       0 |     115 |        0 |      0 |    31 |    +5.8% |  -77.834 |    -5128.1 |    -1037.7 |     36 | zero
+     441* |       0 |     115 |        0 |      0 |    32 |    +5.8% |  -77.834 |    -5128.1 |    -1037.6 |     36 | zero
+     447* |       0 |     117 |        0 |      0 |    33 |    +5.9% |  -77.834 |    -5127.9 |    -1017.6 |     36 | zero
+     450* |       0 |     119 |        0 |      0 |    33 |    +6.0% |  -77.834 |    -5127.9 |     -997.7 |     36 | zero
+     453* |       0 |     119 |        0 |      0 |    33 |    +6.0% |  -77.834 |    -5127.9 |     -997.7 |     36 | zero
+     457* |       0 |     121 |        0 |      0 |    33 |    +6.1% |  -77.834 |    -5127.9 |     -977.7 |     36 | zero
+     460* |       0 |     123 |        0 |      0 |    33 |    +6.2% |  -77.834 |    -5127.9 |     -957.8 |     36 | zero
+     470* |       0 |     132 |        0 |      0 |    34 |    +7.1% |  -77.872 |    -5127.6 |     -958.7 |     36 | zero
+     473* |       0 |     123 |        0 |      0 |    34 |    +6.2% |  -77.834 |    -5127.9 |     -957.8 |     36 | zero
+     480* |       0 |     127 |        0 |      0 |    36 |    +6.3% |  -77.834 |    -5127.9 |     -937.8 |     36 | zero
+     480* |       0 |     127 |        0 |      0 |    36 |    +6.3% |  -77.834 |    -5127.9 |     -937.8 |     36 | zero
+     490* |       0 |     134 |        0 |      0 |    38 |    +7.0% |  -77.839 |    -5127.4 |     -917.7 |     36 | zero
+     500* |       0 |     144 |        0 |      0 |    38 |    +8.0% |  -77.872 |    -5127.4 |     -918.2 |     36 | zero
+     502* |       0 |     129 |        0 |      0 |    36 |    +6.4% |  -77.834 |    -5127.9 |     -917.8 |     36 | zero
+     510* |       0 |     135 |        0 |      0 |    37 |    +6.9% |  -77.840 |    -5127.6 |     -897.8 |     36 | zero
+     517* |       0 |     131 |        0 |      0 |    36 |    +6.5% |  -77.834 |    -5127.9 |     -897.9 |     36 | zero
+     520* |       0 |     133 |        0 |      0 |    36 |    +6.6% |  -77.834 |    -5127.9 |     -886.7 |     36 | zero
+     530* |       0 |     140 |        0 |      0 |    39 |    +7.2% |  -77.840 |    -5127.7 |     -886.7 |     36 | zero
+     540* |       0 |     150 |        0 |      0 |    39 |    +8.1% |  -77.868 |    -5127.4 |     -887.3 |     36 | zero
+     544* |       0 |     134 |        0 |      0 |    36 |    +6.7% |  -77.834 |    -5127.9 |     -886.7 |     36 | zero
+     548* |       0 |     135 |        0 |      0 |    36 |    +6.8% |  -77.834 |    -5127.9 |     -880.1 |     36 | zero
+     550* |       0 |     136 |        0 |      0 |    36 |    +6.8% |  -77.834 |    -5127.9 |     -873.6 |     36 | zero
+     560* |       0 |     146 |        0 |      0 |    36 |    +7.9% |  -77.875 |    -5127.6 |     -874.5 |     36 | zero
+     562* |       0 |     136 |        0 |      0 |    36 |    +6.8% |  -77.834 |    -5127.9 |     -873.6 |     36 | zero
+     562* |       0 |     136 |        0 |      0 |    36 |    +6.8% |  -77.834 |    -5127.9 |     -873.6 |     36 | zero
+    final |       0 |     136 |        0 |      0 |    36 |    +6.8% |  -77.834 |    -5127.9 |     -873.6 |     36 | zero
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 136 instances: 136 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 36 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+Took 7 seconds: repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -match_cell_footprint -setup -skip_last_gasp -sequence unbuffer,sizeup,swap,vt_swap -verbose
+Default units for flow
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+   Layer   | Unit Resistance | Unit Capacitance 
+           |       (kohm/um) |          (pF/um)
+------------------------------------------------
+       li1 |        7.18e-02 |         1.50e-04
+      met1 |        1.21e-03 |         1.72e-04
+      met2 |        1.22e-03 |         1.36e-04
+      met3 |        1.66e-04 |         2.15e-04
+      met4 |        1.68e-04 |         1.48e-04
+      met5 |        1.84e-05 |         1.54e-04
+------------------------------------------------
+
+   Layer   | Via Resistance 
+           |         (kohm) 
+----------------------------
+      mcon |       9.25e-03 
+       via |       4.50e-03 
+      via2 |       3.37e-03 
+      via3 |       3.77e-04 
+      via4 |       5.80e-06 
+----------------------------
+Report metrics stage 2, floorplan final...
+
+==========================================================================
+floorplan final report_design_area
+--------------------------------------------------------------------------
+Design area 9579 um^2 44% utilization.
+write_db ./results/sky130hd/ALU_32bit/base/2_1_floorplan.odb
+write_sdc -no_timestamp ./results/sky130hd/ALU_32bit/base/2_1_floorplan.sdc
+Elapsed time: 0:08.25[h:]min:sec. CPU time: user 8.85 sys 4.96 (167%). Peak memory: 145804KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_1_floorplan          .odb          8       14     1.67      142 2ff3b0178e
+2_1_floorplan          .sdc                                       9b39f4b5ec
+/home/lenovosukhraj/OpenROAD-flow-scripts/flow/scripts/flow.sh 2_2_floorplan_macro macro_place
+Running macro_place.tcl, stage 2_2_floorplan_macro
+read_liberty /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/ALU_32bit/base/2_1_floorplan.odb
+read_sdc ./results/sky130hd/ALU_32bit/base/2_1_floorplan.sdc
+source /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+No macros found: Skipping macro_placement
+Design area 9579 um^2 44% utilization.
+write_db ./results/sky130hd/ALU_32bit/base/2_2_floorplan_macro.odb
+Elapsed time: 0:00.74[h:]min:sec. CPU time: user 0.61 sys 0.08 (92%). Peak memory: 120544KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_2_floorplan_macro    .odb          0        1     0.93      117 2ff3b0178e
+/home/lenovosukhraj/OpenROAD-flow-scripts/flow/scripts/flow.sh 2_3_floorplan_tapcell tapcell
+Running tapcell.tcl, stage 2_3_floorplan_tapcell
+read_liberty /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/ALU_32bit/base/2_2_floorplan_macro.odb
+read_sdc ./results/sky130hd/ALU_32bit/base/2_1_floorplan.sdc
+source /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[INFO TAP-0005] Inserted 280 tapcells.
+Design area 9930 um^2 45% utilization.
+write_db ./results/sky130hd/ALU_32bit/base/2_3_floorplan_tapcell.odb
+Elapsed time: 0:00.72[h:]min:sec. CPU time: user 0.57 sys 0.09 (91%). Peak memory: 120180KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_3_floorplan_tapcell  .odb          0        1     0.92      117 84aba8d154
+/home/lenovosukhraj/OpenROAD-flow-scripts/flow/scripts/flow.sh 2_4_floorplan_pdn pdn
+Running pdn.tcl, stage 2_4_floorplan_pdn
+read_liberty /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/ALU_32bit/base/2_3_floorplan_tapcell.odb
+read_sdc ./results/sky130hd/ALU_32bit/base/2_1_floorplan.sdc
+source /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[INFO PDN-0001] Inserting grid: grid
+Design area 9930 um^2 45% utilization.
+write_db ./results/sky130hd/ALU_32bit/base/2_4_floorplan_pdn.odb
+Elapsed time: 0:00.74[h:]min:sec. CPU time: user 0.62 sys 0.08 (94%). Peak memory: 123808KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+2_4_floorplan_pdn      .odb          0        1     0.95      120 e438d4e23b
+cp ./results/sky130hd/ALU_32bit/base/2_4_floorplan_pdn.odb ./results/sky130hd/ALU_32bit/base/2_floorplan.odb
+cp ./results/sky130hd/ALU_32bit/base/2_1_floorplan.sdc ./results/sky130hd/ALU_32bit/base/2_floorplan.sdc
+make: Leaving directory '/home/lenovosukhraj/OpenROAD-flow-scripts/flow'

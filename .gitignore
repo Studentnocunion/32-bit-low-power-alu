@@ -1,0 +1,14 @@
+# Simulation executables
+sim/alu_compile
+sim/alu_test
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

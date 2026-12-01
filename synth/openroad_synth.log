@@ -1,0 +1,9 @@
+make: Entering directory '/home/lenovosukhraj/OpenROAD-flow-scripts/flow'
+/home/lenovosukhraj/OpenROAD-flow-scripts/flow/scripts/synth.sh /home/lenovosukhraj/OpenROAD-flow-scripts/flow/scripts/synth_canonicalize.tcl ./logs/sky130hd/ALU_32bit/base/1_1_yosys_canonicalize.log
+Using ABC speed script.
+1. Executing Liberty frontend: /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+ERROR: TCL interpreter returned an error: Yosys command produced an error
+Elapsed time: 0:00.30[h:]min:sec. CPU time: user 0.22 sys 0.05 (91%). Peak memory: 38764KB.
+make[1]: *** [Makefile:330: do-yosys-canonicalize] Error 1
+make: *** [Makefile:333: results/sky130hd/ALU_32bit/base/1_1_yosys_canonicalize.rtlil] Error 2
+make: Leaving directory '/home/lenovosukhraj/OpenROAD-flow-scripts/flow'

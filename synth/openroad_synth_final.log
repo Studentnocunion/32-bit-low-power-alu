@@ -1,0 +1,26 @@
+make: Entering directory '/home/lenovosukhraj/OpenROAD-flow-scripts/flow'
+OpenROAD 26Q2-1164-g08f67ee5ec 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 3 thread(s).
+mkdir -p ./objects/sky130hd/ALU_32bit/base
+/home/lenovosukhraj/OpenROAD-flow-scripts/flow/scripts/flow.sh 1_synth synth_odb
+Running synth_odb.tcl, stage 1_synth
+read_liberty /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+[INFO ODB-0227] LEF file: /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef, created 13 layers, 25 vias
+[INFO ODB-0227] LEF file: /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef, created 441 library cells
+link_design ALU_32bit
+read_sdc ./results/sky130hd/ALU_32bit/base/1_2_yosys.sdc
+source /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+eliminate_dead_logic
+Removed 0 unused instances and 0 unused nets.
+Design area 8966 um^2 100% utilization.
+write_db ./results/sky130hd/ALU_32bit/base/1_synth.odb
+write_sdc -no_timestamp ./results/sky130hd/ALU_32bit/base/1_synth.sdc
+Elapsed time: 0:01.03[h:]min:sec. CPU time: user 0.79 sys 0.16 (92%). Peak memory: 124532KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+1_synth                .odb          1        1     0.92      121 6e55574a13
+1_synth                .sdc                                       9b39f4b5ec
+make: Leaving directory '/home/lenovosukhraj/OpenROAD-flow-scripts/flow'

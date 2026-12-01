@@ -1,0 +1,83 @@
+make: Entering directory '/home/lenovosukhraj/OpenROAD-flow-scripts/flow'
+/home/lenovosukhraj/OpenROAD-flow-scripts/flow/scripts/flow.sh 4_1_cts cts
+Running cts.tcl, stage 4_1_cts
+read_liberty /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db ./results/sky130hd/ALU_32bit/base/3_place.odb
+read_sdc ./results/sky130hd/ALU_32bit/base/3_place.sdc
+source /home/lenovosukhraj/OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_16
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_16.
+[WARNING CTS-0083] No clock nets have been found.
+[INFO CTS-0008] TritonCTS found 0 clock nets.
+[WARNING CTS-0082] No valid clock nets in the design.
+estimate_parasitics -placement
+detailed_placement
+[INFO DPL-0006] Core area: 21891.00 um^2, Instances area: 10112.20 um^2, Utilization: 46.2%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                    1246
+Diamond Move Success:           1246 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL           32287.5 u
+legalized HPWL          32987.6 u
+delta HPWL                    2 %
+
+estimate_parasitics -placement
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -match_cell_footprint -max_buffer_percent 40 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0033] No hold violations found.
+detailed_placement
+[INFO DPL-0006] Core area: 21891.00 um^2, Instances area: 10112.20 um^2, Utilization: 46.2%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1101] Legalizing using diamond search.
+Movements Summary
+---------------------------------------
+Total cells:                    1246
+Diamond Move Success:           1246 (100.00%)
+Diamond Move Failure:              0
+Rip-up and replace Success:        0 (  0.00% of diamond failures)
+Rip-up and replace Failure:        0
+Total Placement Failures:          0
+---------------------------------------
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL           32987.6 u
+legalized HPWL          32987.6 u
+delta HPWL                    0 %
+
+check_placement -verbose
+estimate_parasitics -placement
+Report metrics stage 4, cts final...
+No registers in design
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 10112 um^2 46% utilization.
+write_db ./results/sky130hd/ALU_32bit/base/4_1_cts.odb
+write_sdc -no_timestamp ./results/sky130hd/ALU_32bit/base/4_cts.sdc
+Elapsed time: 0:02.87[h:]min:sec. CPU time: user 2.58 sys 0.34 (101%). Peak memory: 158204KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+4_1_cts                .odb          2        3     1.02      154 9c7d4cdc6c
+cp ./results/sky130hd/ALU_32bit/base/4_1_cts.odb ./results/sky130hd/ALU_32bit/base/4_cts.odb
+make: Leaving directory '/home/lenovosukhraj/OpenROAD-flow-scripts/flow'
